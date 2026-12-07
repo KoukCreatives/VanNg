@@ -908,6 +908,20 @@ main section{position:relative}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
 @media(min-width:900px){.ft9 .ft-in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.ft9 .ft-base{max-width:1560px;width:calc(100% - 24px);padding-left:0;padding-right:0}.ft9 .ft-in{grid-template-columns:2fr 1fr auto}.ft9 .ft-soc{margin-left:0}}
+/* mobile: floating language switcher at the bottom of the screen */
+.lfloat{display:none}
+@media(max-width:899px){
+.lfloat{display:flex;align-items:center;gap:6px;position:fixed;z-index:40;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:5px 5px 5px 12px;border-radius:999px;background:rgba(255,252,251,.92);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);box-shadow:0 16px 36px -14px rgba(59,42,46,.55);color:var(--acc);transition:opacity .25s ease,transform .25s ease}
+.lfloat>svg{flex:none;opacity:.85}
+.lfloat .ls{display:flex;gap:2px;margin:0;padding:0;border:0;background:none}
+.lfloat .ls .ls-l{display:none}
+.lfloat .ls button{border:0!important;border-radius:999px;padding:.45rem .85rem;font-size:.875rem;font-weight:600;color:var(--ink);background:none;min-height:36px;cursor:pointer}
+:lang(zh) .lfloat .ls button{font-weight:400}
+.lfloat .ls button[aria-pressed=true]{background:var(--acc);color:#fff}
+.menu-open .lfloat{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+.ft9{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:359px){.lfloat .ls button{padding:.42rem .6rem;font-size:.8125rem}}
 /* FAQ, round 2: numbered questions, accent on the open answer, smooth open/close, Van on the prompt card */
 .faq9{overflow:hidden}
 .faq9 .faq{counter-reset:q}
@@ -1022,6 +1036,7 @@ ${socPops()}
 <section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><span class="faq-av" aria-hidden="true"><img src="photos/van-portrait-1000.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"></span><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
 <section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace(/<input id="d2" type="text"[^>]*>/, '<input id="d2" type="date" class="date">').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
 </main>${foot9()}
+<div class="lfloat" role="region" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></svg>${langSwitch(false, 'hant')}</div>
 <!-- signature styles: preview with ?sig=a|b|d (c = Great Vibes, default — Van's chosen logo) -->
 <script>
 document.getElementById('go').addEventListener('click',function(){
