@@ -587,7 +587,7 @@ const travel9 = () => `<div class="travel rv" id="travel"><div class="t-top"><sp
 const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => i === 3 ? '' : `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false, 'hant')}</div></div><div class="ft-base">${T('span', 'copyright')}<span class="ft-by"><span data-i="madeBy">${txt('madeBy')}</span> <a href="https://www.kouk.co.nz/" target="_blank" rel="noopener">Kouk Creatives</a></span></div></footer>`;
 // Signature options for Van to compare (all SIL OFL 1.1, Latin subset only). Review switch: ?sig=a|b|c|d
 // Hero photo: the brighter upscaled version Van supplied on 7 Dec (uploaded to photos/ via GitHub)
-const HERO9 = 'photos/WhatsApp%20Image%202026-12-07%20at%207.06.54%20AM.jpeg';
+const HERO9 = 'photos/1796616624625_image.png';
 const SIGS = [['a', 'Corinthia', 'corinthia'], ['b', 'Pinyon Script', 'pinyon-script'], ['c', 'Great Vibes', 'great-vibes'], ['d', 'Allura', 'allura']];
 designs.push({
   name: 'Planner × Cinematic', ref: 3,
