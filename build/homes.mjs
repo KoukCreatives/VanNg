@@ -908,6 +908,56 @@ main section{position:relative}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
 @media(min-width:900px){.ft9 .ft-in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.ft9 .ft-base{max-width:1560px;width:calc(100% - 24px);padding-left:0;padding-right:0}.ft9 .ft-in{grid-template-columns:2fr 1fr auto}.ft9 .ft-soc{margin-left:0}}
+/* FAQ, round 2: numbered questions, accent on the open answer, smooth open/close, Van on the prompt card */
+.faq9{overflow:hidden}
+.faq9 .faq{counter-reset:q}
+.faq9 .faq details{counter-increment:q;position:relative;padding:0 24px 0 26px;interpolate-size:allow-keywords}
+.faq9 .faq details::details-content{block-size:0;overflow-y:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+.faq9 .faq details[open]::details-content{block-size:auto}
+.faq9 .faq summary{display:flex;align-items:center;gap:18px;padding:22px 0}
+.faq9 .faq summary::before{content:counter(q,decimal-leading-zero);flex:none;width:2.2em;font-family:var(--f-head);font-size:.9375rem;font-weight:500;letter-spacing:.04em;color:var(--acc);opacity:.55;transition:opacity .25s ease}
+.faq9 .faq summary::after{margin-left:auto}
+.faq9 .faq details[open] summary::before,.faq9 .faq summary:hover::before{opacity:1}
+.faq9 .faq details p{padding:0 0 22px calc(2.2em * .9375 + 18px);margin:0;opacity:.88}
+.faq9 .faq details::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--acc),#D9A5AF);opacity:0;transition:opacity .25s ease}
+.faq9 .faq details[open]::before{opacity:1}
+.faq9 .faq details[open]{background:linear-gradient(135deg,#FFFFFF 0,#FBEFEE 100%)}
+.faq9 .faq details:hover{border-color:color-mix(in srgb,var(--acc) 30%,transparent)!important}
+.faq9 .faq-cta{gap:14px;padding:10px 10px 10px 10px;max-width:36rem}
+.faq-av{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.faq-av img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.faq9 .faq-cta p{flex:1}
+@media(max-width:899px){.faq9 .faq details p{padding-left:0}}
+@media(max-width:599px){.faq9 .faq summary{gap:12px}.faq9 .faq details{padding:0 16px 0 18px}.faq-av{width:40px;height:40px}}
+/* enquiry, round 2: form card with accent edge and field icons; softer checklist and note */
+#enquire .enq>div:last-child>p:first-child{display:none}
+#enquire form{position:relative;overflow:hidden;padding:clamp(26px,3.2vw,44px)}
+#enquire form::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#D9A5AF 55%,#F2D3D8)}
+#enquire .fm-h{position:relative;padding-left:66px;min-height:50px}
+#enquire .fm-h::before{content:"";position:absolute;left:0;top:2px;width:50px;height:50px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(135deg,var(--acc),#A9606F);box-shadow:0 12px 24px -12px rgba(115,59,73,.8)}
+#enquire label{font-size:.875rem;letter-spacing:.01em}
+#enquire form input:not([type=checkbox]):not([type=radio]),#enquire textarea{padding-left:46px;background-repeat:no-repeat;background-size:18px;background-position:16px 50%;background-color:#FFFCFB}
+#enquire #d0{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E")}
+#enquire #d1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E")}
+#enquire #d2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+#enquire #d3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E")}
+#enquire #d4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 15 14H8.5L5 17v-3H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5z'/%3E%3Cpath d='M16.5 9H20a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 1-1.5 1.5h-1V20l-3-2.5h-4'/%3E%3C/svg%3E")}
+#enquire #dm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E");background-position:16px 16px;padding-top:13px;min-height:132px}
+#enquire input[type=date]::-webkit-calendar-picker-indicator{opacity:0!important}
+#enquire input:hover,#enquire textarea:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+#enquire input:focus,#enquire textarea:focus{background-color:#fff}
+#enquire form .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--acc),#A9606F);transition:transform .2s ease,box-shadow .2s ease}
+#enquire form .btn::after{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h11m-4-4.5L15.5 10 11 14.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
+#enquire form .btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(115,59,73,.95)}
+#enquire form .btn:hover::after{transform:translateX(3px)}
+#enquire form .note{display:block;padding-left:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") 0 .15em/16px no-repeat}
+#enquire .inc{background:rgba(255,255,255,.7);border:1px solid color-mix(in srgb,var(--acc) 12%,transparent);border-radius:20px;padding:8px 20px!important;box-shadow:0 20px 40px -34px rgba(59,42,46,.5)}
+#enquire .inc li{margin:0;padding-top:14px;padding-bottom:14px}
+#enquire .inc li+li{border-top:1px dashed color-mix(in srgb,var(--acc) 22%,transparent)}
+#enquire .inc li::before{top:calc(14px + .2em)}
+#enquire .enq-ph{border-radius:24px;box-shadow:0 30px 60px -40px rgba(59,42,46,.6)}
+#enquire .enq>div:first-child>.note{padding:14px 16px 14px 44px;border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E") 14px 15px/18px no-repeat,rgba(255,255,255,.6);border:1px solid color-mix(in srgb,var(--acc) 14%,transparent)}
+@media(max-width:899px){#enquire .fm-h{padding-left:0;padding-top:62px}#enquire .fm-h::before{left:50%;transform:translateX(-50%)}#enquire .inc li{padding:44px 0 14px}#enquire .inc li::before{top:14px}#enquire .enq>div:first-child>.note{text-align:left}}
 /* enquiry form: native date picker for the preferred date */
 #enquire input[type=date]{color:var(--ink);accent-color:var(--acc);cursor:pointer;font:inherit}
 #enquire input[type=date]::-webkit-datetime-edit{padding:0}
@@ -950,6 +1000,8 @@ html:lang(zh) .hero .eb{font-size:.8125rem}
 :lang(zh) .hd .bs{font-size:.6875rem}
 :lang(zh) .sec-l{font-size:1.125em}
 :lang(zh) .nav-m li a{font-size:clamp(1.75rem,1.4rem + 1.6vw,2.25rem)}
+html:lang(zh) .hero-acc{font-size:calc(var(--sig-s)*clamp(3rem,2rem + 4vw,5.75rem))}
+html:lang(zh) .ab-h{font-size:calc(var(--sig-s)*clamp(3.5rem,2.6rem + 3vw,5.5rem))!important}
 /* about + trust + FAQ + enquire: same width as the menu bar; About text runs to the bar's right edge */
 @media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-g{align-items:center}.about9 .ab-pic{margin-inline:14px 0;width:calc(100% - 14px);position:relative;top:auto;margin-bottom:24px}.offer9 .in,.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 `,
@@ -967,7 +1019,7 @@ ${socPops()}
 <section class="testi9" id="kind-words"><div class="in"><div class="testi-h rv">${B.eb('testiEb')}${T('h2', 'testiH')}</div>
 <ul class="tq">${DICT_TESTI().map((_, i) => `<li class="rv"><blockquote><div class="stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div><p class="rate" data-i="testiRate">${txt('testiRate')}</p>${testiQ9(i)}<footer data-i="testiAttr">${txt('testiAttr')}</footer></blockquote></li>`).join('')}</ul></div></section>
 <section class="trust9"><div class="in two">${cred9()}${travel9()}</div></section>
-<section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
+<section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><span class="faq-av" aria-hidden="true"><img src="photos/van-portrait-1000.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"></span><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
 <section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace(/<input id="d2" type="text"[^>]*>/, '<input id="d2" type="date" class="date">').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
 </main>${foot9()}
 <!-- signature styles: preview with ?sig=a|b|d (c = Great Vibes, default — Van's chosen logo) -->
