@@ -552,9 +552,8 @@ h2{color:var(--bur)}
 // Concept 04 layout + Concept 05 hero photo (brightened, Ken Burns kept), signature wordmark,
 // About Van, testimonials, social links, Celebrants Aotearoa and registration number.
 const SOC = {
-  // Instagram handle: Simon has it from KC-575 — replace the placeholder URL before sending.
   fb: { href: 'https://www.facebook.com/profile.php?id=61593286401022', label: 'Facebook', icon: 'siFacebook' },
-  ig: { href: '#instagram-url-to-add', label: 'Instagram', icon: 'siInstagram' },
+  ig: { href: 'https://www.instagram.com/vanweddingcelebrant/', label: 'Instagram', icon: 'siInstagram' },
   red: { id: '63625534159', label: 'Xiaohongshu (RedNote)', key: 'socRed', icon: 'siXiaohongshu' },
   wx: { id: 'Van_Celebrant', label: 'WeChat', key: 'socWechat', icon: 'siWechat' },
 };
