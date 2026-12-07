@@ -908,7 +908,7 @@ main section{position:relative}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
 /* about + trust + FAQ + enquire: same width as the menu bar; About text runs to the bar's right edge */
-@media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-pic{margin-inline:0}.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+@media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-g{align-items:center}.about9 .ab-pic{margin-inline:14px 0;width:calc(100% - 14px);position:relative;top:auto;margin-bottom:24px}.offer9 .in,.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 `,
   body: () => `<div class="hero">${ph('phCeremony', 'kb', 'sunbright', true).replace(/src="photos\/ceremony-sunlit-bright\.jpg" srcset="[^"]*"/, `src="${HERO9}"`)}${head9()}
 <div class="in hero-c"><div class="rise">${T('p', 'heroEyebrow', 'class="eb"')}<p class="hero-acc" aria-hidden="true"><span data-i="big1">${txt('big1')}</span> <span data-i="big2">${txt('big2')}</span></p>${T('h1', 'h1t')}${T('p', 'intro', 'class="lede"')}</div>
