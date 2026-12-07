@@ -27,7 +27,7 @@ const extraEN = {
   quoteFlag: '', formFlag: '',
   services: [EN0.services[0], { h: 'Civil unions', p: 'Personalised civil union ceremonies, prepared with the same care for your story and your words.' }],
   privacy: 'Your details are only used to reply to your enquiry and prepare a quote.',
-  privacyLink: 'Privacy notice',
+  privacyLink: 'Privacy policy',
   footContact: 'Auckland, New Zealand · Enquiries via the form',
   credLink: 'Find my listing on Celebrants Online',
   faqH: 'Questions Before Enquiring',
@@ -132,7 +132,7 @@ const extraZH = {
   quoteFlag: '', formFlag: '',
   services: [ZH0.services[0], { h: '民事結合', p: '同樣用心、以你們的故事和言語為中心的個人化民事結合儀式。' }],
   privacy: '你提供的資料只會用於回覆查詢及準備報價。',
-  privacyLink: '私隱聲明',
+  privacyLink: '私隱政策',
   footContact: '紐西蘭奧克蘭 · 歡迎透過表格查詢',
   faqH: '查詢前的常見問題',
   faq: [
@@ -216,7 +216,7 @@ const en = { ...EN0, ...extraEN };
 const zhHant = { ...ZH0, ...extraZH };
 const t2s = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const deep = (o) => typeof o === 'string' ? t2s(o) : Array.isArray(o) ? o.map(deep) : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v)])) : o;
-const zhHans = { ...deep(zhHant), conceptTag: '概念预览 · 简体为字体测试（由繁体自动转换）' };
+const zhHans = { ...deep(zhHant), conceptTag: '概念预览 · 简体为字体测试（由繁体自动转换）', privacyLink: '隐私政策' };
 
 const flat = (o, pre = '', out = {}) => { for (const [k, v] of Object.entries(o)) { const key = pre ? `${pre}.${k}` : k; if (v && typeof v === 'object') flat(v, key, out); else out[key] = v; } return out; };
 export const DICT = { en: flat(en), hant: flat(zhHant), hans: flat(zhHans) };
