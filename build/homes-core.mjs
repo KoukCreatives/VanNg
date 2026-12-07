@@ -325,7 +325,7 @@ export const form = (idp = 'f') => `<p><span class="flag" data-i="formFlag">${tx
 ${[0, 1, 2, 3, 4].map((i) => `<div class="field"><label for="${idp}${i}" data-i="fields.${i}.0">${txt(`fields.${i}.0`)}</label><input id="${idp}${i}" type="${DICT.en[`fields.${i}.1`]}"${DICT.en[`fields.${i}.2`] ? ` placeholder="${esc(DICT.en[`fields.${i}.2`])}" data-ip="fields.${i}.2"` : ''}></div>`).join('\n')}
 <div class="field"><label for="${idp}m" data-i="msg">${txt('msg')}</label><textarea id="${idp}m"></textarea></div>
 <div><button class="btn" type="submit" data-i="submit">${txt('submit')}</button></div>
-<p class="note" id="${idp}-priv">${T('span', 'privacy')} <a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>
+<p class="note" id="${idp}-priv">${T('span', 'privacy')} <a href="assets/privacy-notice-en.pdf" target="_blank" rel="noopener" data-pdf data-i="privacyLink">${txt('privacyLink')}</a></p>
 </form>`;
 export const incList = (cls = 'inc') => `<ul class="${cls}">${[0, 1, 2].map((i) => `<li data-i="inc.${i}">${txt(`inc.${i}`)}</li>`).join('')}</ul>`;
 export const chips = (cls = 'chips') => `<ul class="${cls}">${[0, 1, 2].map((i) => `<li data-i="langChips.${i}">${txt(`langChips.${i}`)}</li>`).join('')}</ul>`;
@@ -415,6 +415,7 @@ document.documentElement.classList.add('js');if('IntersectionObserver'in window&
 [['servicesH','ceremonies'],['langH','languages']].forEach(function(p){var el=document.querySelector('[data-i="'+p[0]+'"]');if(el&&!document.getElementById(p[1]))el.id=p[1];});
 var h=location.hash;if(h==='#zh-hant')set('hant');else if(h==='#zh-hans')set('hans');else if(h==='#en')set('en');else if(DEF!=='en')set(DEF);
 })();
+(function(){var P={'en-NZ':'assets/privacy-notice-en.pdf','zh-Hant':'assets/privacy-notice-zh-hant.pdf','zh-Hans':'assets/privacy-notice-zh-hans.pdf'};function u(){var f=P[document.documentElement.lang]||P['en-NZ'];document.querySelectorAll('a[data-pdf]').forEach(function(a){a.href=f;});}u();document.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setTimeout(u,0);});})();
 </script>
 </body>
 </html>`;
