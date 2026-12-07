@@ -581,7 +581,7 @@ const LOGOS = {
 };
 const LOGO = (k, alt) => { const [src, w, h] = LOGOS[k]; return `<img class="lg-i lg-${k}" src="${src}" width="${Math.round(w * 32 / h)}" height="32" alt="${alt}" loading="lazy" decoding="async">`; };
 const sigBrand = () => `<a class="brand" href="#"><span class="sig" lang="en">Vannarady Ng</span><span class="bs" data-i="brandSub">${txt('brandSub')}</span></a>`;
-const head9 = () => `<header class="hd"><div class="hd-in">${sigBrand()}<nav class="nav-d" aria-label="Main">${navList('', [3])}</nav><div class="hd-r">${socials()}${langSwitch(false, 'hant')}${mobileNav([3])}</div></div></header>`;
+const head9 = () => `<header class="hd"><div class="hd-in">${sigBrand()}<nav class="nav-d" aria-label="Main">${navList('', [3])}</nav><div class="hd-r">${socials()}<button type="button" class="lt" aria-expanded="false" aria-haspopup="true" aria-label="Language · 語言 · 语言"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></svg><span class="lt-c">繁</span></button>${langSwitch(false, 'hant')}${mobileNav([3])}</div></div></header>`;
 const cred9 = () => `<div class="cred rv"><div class="t-top"><span class="t-ic">${IC.check}</span><p class="reg-box"><span class="reg-l" data-i="credRows.0">${txt('credRows.0')}</span><b class="reg-n" data-i="regNum">${txt('regNum')}</b></p></div>${T('h3', 'credH')}${T('p', 'cred', 'class="t-lede"')}<ul class="pts">${[['credRows.1', DIA, 'dia', 'Te Tari Taiwhenua Internal Affairs', 'Celebrants Online'], ['credRows.2', CANZ, 'canz', 'Celebrants Aotearoa', 'Celebrants Aotearoa']].map(([k, href, lg, alt, name]) => `<li><a class="pt" ${href}><span class="pt-logo">${LOGO(lg, alt)}</span><span class="pt-t"><span class="pt-l" data-i="${k}">${txt(k)}</span><span class="pt-n">${name}${IC.ext}</span></span></a></li>`).join('')}</ul><p class="t-foot"><span data-i="credFootL">${txt('credFootL')}</span> <a class="tl" ${DIA}><span data-i="credFootR">${txt('credFootR')}</span></a></p></div>`;
 const travel9 = () => `<div class="travel rv" id="travel"><div class="t-top"><span class="t-ic">${IC.map}</span></div>${T('h3', 'travelH')}${T('p', 'travelLede', 'class="t-lede"')}<ul class="places">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<li${i === 0 ? ' class="home"' : ''}>${pin}<span data-i="places.${i}">${txt(`places.${i}`)}</span></li>`).join('')}</ul><p class="t-foot"><span data-i="travelNote">${txt('travelNote')}</span> <a class="tl" href="#enquire"><span data-i="travelAsk">${txt('travelAsk')}</span></a></p></div>`;
 const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => i === 3 ? '' : `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false, 'hant')}</div></div><div class="ft-base">${T('span', 'copyright')}<span class="ft-by"><span data-i="madeBy">${txt('madeBy')}</span> <a href="https://www.kouk.co.nz/" target="_blank" rel="noopener">Kouk Creatives</a></span></div></footer>`;
@@ -908,20 +908,6 @@ main section{position:relative}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
 @media(min-width:900px){.ft9 .ft-in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.ft9 .ft-base{max-width:1560px;width:calc(100% - 24px);padding-left:0;padding-right:0}.ft9 .ft-in{grid-template-columns:2fr 1fr auto}.ft9 .ft-soc{margin-left:0}}
-/* mobile: floating language switcher at the bottom of the screen */
-.lfloat{display:none}
-@media(max-width:899px){
-.lfloat{display:flex;align-items:center;gap:6px;position:fixed;z-index:40;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:5px 5px 5px 12px;border-radius:999px;background:rgba(255,252,251,.92);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);box-shadow:0 16px 36px -14px rgba(59,42,46,.55);color:var(--acc);transition:opacity .25s ease,transform .25s ease}
-.lfloat>svg{flex:none;opacity:.85}
-.lfloat .ls{display:flex;gap:2px;margin:0;padding:0;border:0;background:none}
-.lfloat .ls .ls-l{display:none}
-.lfloat .ls button{border:0!important;border-radius:999px;padding:.45rem .85rem;font-size:.875rem;font-weight:600;color:var(--ink);background:none;min-height:36px;cursor:pointer}
-:lang(zh) .lfloat .ls button{font-weight:400}
-.lfloat .ls button[aria-pressed=true]{background:var(--acc);color:#fff}
-.menu-open .lfloat{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
-.ft9{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-}
-@media(max-width:359px){.lfloat .ls button{padding:.42rem .6rem;font-size:.8125rem}}
 /* FAQ, round 2: numbered questions, accent on the open answer, smooth open/close, Van on the prompt card */
 .faq9{overflow:hidden}
 .faq9 .faq{counter-reset:q}
@@ -1036,7 +1022,6 @@ ${socPops()}
 <section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><span class="faq-av" aria-hidden="true"><img src="photos/van-portrait-1000.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"></span><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
 <section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace(/<input id="d2" type="text"[^>]*>/, '<input id="d2" type="date" class="date">').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
 </main>${foot9()}
-<div class="lfloat" role="region" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></svg>${langSwitch(false, 'hant')}</div>
 <!-- signature styles: preview with ?sig=a|b|d (c = Great Vibes, default — Van's chosen logo) -->
 <script>
 document.getElementById('go').addEventListener('click',function(){
@@ -1057,6 +1042,14 @@ if(q)s(q);})();
 (function(){var d=document.getElementById('d2');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');d.addEventListener('click',function(){try{d.showPicker();}catch(e){}});function e(){d.classList.toggle('empty',!d.value);}d.addEventListener('input',e);d.addEventListener('change',e);e();})();
 (function(){var c=document.getElementById('chooser');if(!c||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--chh',c.offsetHeight+'px');}).observe(c);})();
 (function(){var h=document.querySelector('.hero .hd');if(!h)return;function f(){h.classList.toggle('stuck',scrollY>60);}addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('.hero .hd'),t=h&&h.querySelector('.lt');if(!t)return;var r=document.documentElement,c=t.querySelector('.lt-c'),C={hant:'繁',en:'EN',hans:'简'},m=h.querySelector('.nav-m');
+function lab(){var p=h.querySelector('.ls [aria-pressed=true]');if(p)c.textContent=C[p.getAttribute('data-lang')]||'';}
+function o(v){r.classList.toggle('lang-open',v);t.setAttribute('aria-expanded',v?'true':'false');if(v){var p=h.querySelector('.ls [aria-pressed=true]');if(p)p.focus({preventScroll:true});}}
+t.addEventListener('click',function(e){e.stopPropagation();o(!r.classList.contains('lang-open'));});
+document.addEventListener('click',function(e){if(e.target.closest('[data-lang]'))setTimeout(lab,0);if(r.classList.contains('lang-open'))o(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('lang-open')){o(false);t.focus();}});
+if(m)m.addEventListener('toggle',function(){if(m.open)o(false);});
+lab();})();
 (function(){var m=document.querySelector('.hd .nav-m');if(!m)return;var r=document.documentElement,s=m.querySelector('summary');
 function u(){r.classList.toggle('menu-open',m.open);s.setAttribute('aria-expanded',m.open?'true':'false');}
 m.addEventListener('toggle',u);u();
@@ -1132,7 +1125,35 @@ main section,.ft-in,.ft-base{text-align:center}
 .ft-soc{justify-content:center;margin:18px 0 0}
 .ft-col .ls{justify-content:center}
 }
-@media(max-width:399px){.faq-cta{flex-direction:column;border-radius:22px;padding:16px}.faq-cta p{white-space:normal}}`;
+@media(max-width:399px){.faq-cta{flex-direction:column;border-radius:22px;padding:16px}.faq-cta p{white-space:normal}}
+/* sticky header: stays on screen at every width; logo and bar shrink once you scroll */
+.hd .sig{transition:font-size .3s ease}
+.hero .hd,.hero .hd-in{transition:padding .3s ease,background .3s ease,color .3s ease,box-shadow .3s ease,border-color .3s ease}
+@media(min-width:900px){.hero .hd.stuck{padding-top:8px}.hero .hd.stuck .hd-in{padding-top:8px;padding-bottom:6px}.hd.stuck .sig{font-size:calc(var(--sig-s)*2.4rem)}}
+@media(max-width:899px){
+.hero .hd{position:fixed;top:0;left:0;right:0}
+.hero-c{padding-top:calc(clamp(104px,15vh,150px) + 64px)!important}
+[id]{scroll-margin-top:80px}
+.hero .hd.stuck{padding-top:6px}
+.hero .hd.stuck .hd-in{padding:3px 4px 3px 16px}
+.hd.stuck .sig{font-size:calc(var(--sig-s)*2.2rem)}
+}
+/* mobile language picker: globe button between the logo and Menu, opens a small pop-up */
+.lt{display:none}
+@media(max-width:899px){
+.hero .hd-in{position:relative}
+.lt{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-left:auto;padding:.35rem .75rem .35rem .65rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:inherit;font:inherit;font-size:.875rem;font-weight:600;line-height:1;cursor:pointer;flex:none}
+.lt svg{flex:none}
+.hd.stuck .lt{background:color-mix(in srgb,var(--acc) 8%,#fff);border-color:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.hd-r .nav-m{margin-left:0}
+.lang-open .hd-r .ls{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;position:absolute;z-index:62;top:calc(100% + 8px);right:4px;width:auto;min-width:176px;margin:0;padding:6px;border-radius:18px;background:#fff;border:1px solid color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:0 18px 40px -16px rgba(59,42,46,.55);animation:navIn .18s ease}
+.lang-open .hd-r .ls .ls-l{display:none}
+.lang-open .hd-r .ls button{text-align:left;min-height:44px;padding:.55rem .95rem;border-radius:12px;font-size:.9375rem;color:var(--ink);background:none}
+.lang-open .hd-r .ls button[aria-pressed=true]{background:var(--acc);color:#fff}
+.menu-open .lt{visibility:hidden}
+.hero .hd-in{gap:8px}
+}
+@media(max-width:389px){.lt{padding:0;width:40px;justify-content:center}.lt .lt-c{display:none}.hero .hd-in{gap:6px}.hd .sig{font-size:calc(var(--sig-s)*2.6rem)}}`;
 const gutter = G;
 // ───────────────────────── Privacy notice (shared) ─────────────────────────
 const privacy = page({
