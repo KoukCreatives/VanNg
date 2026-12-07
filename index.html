@@ -513,7 +513,7 @@ main section{position:relative}
 @media(min-width:900px){.hero-c{padding-top:clamp(240px,30vh,360px)!important}.hero h1{max-width:21em!important;font-size:calc(var(--hs)*clamp(1.75rem,1rem + 1.9vw,2.875rem))!important;text-wrap:balance}:lang(zh) .hero h1{max-width:none!important}}
 @media(max-width:899px){.hero>.ph::after{background:linear-gradient(180deg,rgba(46,22,30,.5) 0,rgba(46,22,30,.58) 22%,rgba(46,22,30,.62) 52%,rgba(46,22,30,.4) 75%,rgba(46,22,30,.25) 100%)}.hero .eb,.hero-acc,.hero h1,.hero .lede{text-shadow:0 1px 3px rgba(30,14,20,.75),0 2px 20px rgba(30,14,20,.6)!important}.hero .eb{font-weight:700;color:#FBE6E8}.hero .lede{opacity:1!important}.hero{min-height:0}.hero-c{justify-content:flex-start;padding-top:clamp(104px,15vh,150px)!important}}
 /* 7 Dec: banner photo shown as-is, no colour filter or tinted veil */
-.hero>.ph img{filter:none!important;object-position:46% 25%!important}.hero>.ph.kb img{animation:none!important;transform:none!important}
+.hero>.ph img{filter:none!important;object-position:46% 25%!important}@media(max-width:899px){.hero>.ph img{top:-15%!important;height:115%!important;bottom:auto!important}}.hero>.ph.kb img{animation:none!important;transform:none!important}
 /* 7 Dec: dark fade from the bottom of the banner so the hero text reads; photo itself untouched */
 .hero>.ph::after{content:""!important;background:linear-gradient(0deg,rgba(30,14,20,.78) 0,rgba(30,14,20,.6) 30%,rgba(30,14,20,.28) 52%,rgba(30,14,20,0) 70%)!important}
 @media(max-width:899px){.hero>.ph::after{background:linear-gradient(0deg,rgba(30,14,20,.8) 0,rgba(30,14,20,.62) 40%,rgba(30,14,20,.3) 66%,rgba(30,14,20,0) 86%)!important}}
