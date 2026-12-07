@@ -51,7 +51,7 @@ const extraEN = {
   places: ['East Auckland', 'Central Auckland', 'West Auckland', 'North Shore', 'Rangitoto Island', 'Hamilton', 'South Island'],
   travelNote: 'Travel costs apply outside Auckland.',
   faqIntro: 'Short answers to what couples usually ask first. Anything else, just include it in your enquiry.',
-  quoteCta: 'Request a Quote', ftExplore: 'Explore', ftContact: 'Contact', ftDia: 'DIA Celebrants Online',
+  madeBy: 'Website by', quoteCta: 'Request a Quote', ftExplore: 'Explore', ftContact: 'Contact', ftDia: 'DIA Celebrants Online',
   langNote: ['Ceremony in English', 'Ceremony in Cantonese', 'Ceremony in Mandarin'],
   // ── Home-09 (Round 2 merge, Van's feedback 14 Nov 2026) ──
   docTitle: 'Vannarady Ng · Auckland Wedding Celebrant · English, Cantonese & Mandarin',
@@ -155,7 +155,7 @@ const extraZH = {
   places: ['奧克蘭東區', '奧克蘭中區', '奧克蘭西區', '北岸', '朗伊托托島', '漢密爾頓', '南島'],
   travelNote: '奧克蘭以外地區需另收交通費用。',
   faqIntro: '新人最常問的問題，簡單解答。其他問題，歡迎在查詢中一併提出。',
-  quoteCta: '索取報價', ftExplore: '瀏覽', ftContact: '聯絡', ftDia: '內政部證婚人名冊',
+  madeBy: '網站設計：', quoteCta: '索取報價', ftExplore: '瀏覽', ftContact: '聯絡', ftDia: '內政部證婚人名冊',
   langNote: ['以英語主持儀式', '以粵語主持儀式', '以普通話主持儀式'],
   // ── Home-09: working draft for layout only; needs the agreed translator + Van's review ──
   docTitle: 'Vannarady Ng · 奧克蘭證婚人 · 英語、粵語及普通話',
@@ -316,9 +316,9 @@ textarea{min-height:7rem;resize:vertical}
 }
 
 // ---------- partials ----------
-export const navList = (cls = '') => `<ul class="${cls}">${DICT.en['nav.0'] ? [0, 1, 2, 3, 4, 5].map((i) => `<li><a href="${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'][i]}" data-i="nav.${i}"${i === 0 ? ' aria-current="page"' : ''}>${txt(`nav.${i}`)}</a></li>`).join('') : ''}</ul>`;
-export const langSwitch = (test = true) => `<div class="ls" role="group" aria-label="Language"><span class="ls-l" data-i="langSwitch">${txt('langSwitch')}</span><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="hant" lang="zh-Hant" aria-pressed="false">繁體中文</button><button type="button" data-lang="hans" lang="zh-Hans" aria-pressed="false">${test ? '简体<span class="t" lang="en"> test</span>' : '简体中文'}</button></div>`;
-export const mobileNav = () => `<details class="nav-m"><summary data-i="menu">${txt('menu')}</summary>${navList()}</details>`;
+export const navList = (cls = '', skip = []) => `<ul class="${cls}">${DICT.en['nav.0'] ? [0, 1, 2, 3, 4, 5].filter((i) => !skip.includes(i)).map((i) => `<li><a href="${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'][i]}" data-i="nav.${i}"${i === 0 ? ' aria-current="page"' : ''}>${txt(`nav.${i}`)}</a></li>`).join('') : ''}</ul>`;
+export const langSwitch = (test = true, def = 'en') => { const b = { en: '<button type="button" data-lang="en" lang="en" aria-pressed="' + (def === 'en') + '">English</button>', hant: '<button type="button" data-lang="hant" lang="zh-Hant" aria-pressed="' + (def === 'hant') + '">繁體中文</button>', hans: `<button type="button" data-lang="hans" lang="zh-Hans" aria-pressed="false">${test ? '简体<span class="t" lang="en"> test</span>' : '简体中文'}</button>` }; return `<div class="ls" role="group" aria-label="Language"><span class="ls-l" data-i="langSwitch">${txt('langSwitch')}</span>${(def === 'hant' ? ['hant', 'en', 'hans'] : ['en', 'hant', 'hans']).map((k) => b[k]).join('')}</div>`; };
+export const mobileNav = (skip = []) => `<details class="nav-m"><summary data-i="menu">${txt('menu')}</summary>${navList('', skip)}</details>`;
 export const brand = (cls = 'brand') => `<a class="${cls}" href="#"><span class="bn" lang="en">Vannarady Ng</span><span class="bs" data-i="brandSub">${txt('brandSub')}</span></a>`;
 export const form = (idp = 'f') => `<p><span class="flag" data-i="formFlag">${txt('formFlag')}</span></p>
 <form onsubmit="event.preventDefault()" aria-describedby="${idp}-priv">
@@ -383,7 +383,7 @@ export const ph = (key, cls = '', img = 'peonies', eager = false, sizes) => {
 export const faq = (cls = 'faq') => `<div class="${cls}" id="faq">${T('h2', 'faqH')}${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div>`;
 
 // ---------- page shell ----------
-export function page({ n, name, fonts, css, body, title, bare }) {
+export function page({ n, name, fonts, css, body, title, bare, def = 'en' }) {
   return `<!doctype html>
 <html lang="en-NZ">
 <head>
@@ -401,7 +401,7 @@ ${body}
 <script>
 (function(){
 var D=${JSON.stringify(DICT)};
-var L={en:'en-NZ',hant:'zh-Hant',hans:'zh-Hans'};
+var L={en:'en-NZ',hant:'zh-Hant',hans:'zh-Hans'},DEF='${def}',TAG={en:'en',hant:'zh-hant',hans:'zh-hans'};
 function flags(s){var e=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');return e.replace(/(\\[[^\\]]+\\]|［[^］]+］)/g,'<span class="flag">$1</span>');}
 function set(k){if(!D[k])k='en';var d=D[k];document.documentElement.lang=L[k];${title ? `if(d['${title}'])document.title=d['${title}'];` : ''}
 document.querySelectorAll('[data-i]').forEach(function(el){var v=d[el.getAttribute('data-i')];if(v!=null)el.innerHTML=flags(v);});
@@ -409,11 +409,11 @@ var zk=k==='hans'?'hans':'hant';document.querySelectorAll('[data-z]').forEach(fu
 document.querySelectorAll('[data-ip]').forEach(function(el){var v=d[el.getAttribute('data-ip')];if(v!=null)el.setAttribute('placeholder',v);});
 document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===k?'true':'false');});
 document.querySelectorAll('.ph').forEach(function(f){var c=f.querySelector('figcaption');if(c)f.setAttribute('aria-label',c.textContent);});
-if(history.replaceState)history.replaceState(null,'',k==='en'?location.pathname:'#'+(k==='hant'?'zh-hant':'zh-hans'));document.querySelectorAll('a[href$=".html"]').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+(k==='en'?'':'#'+(k==='hant'?'zh-hant':'zh-hans'));});}
+if(history.replaceState)history.replaceState(null,'',k===DEF?location.pathname+location.search:'#'+TAG[k]);document.querySelectorAll('a[href$=".html"]').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+'#'+TAG[k];});}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b){set(b.getAttribute('data-lang'));}});
 document.documentElement.classList.add('js');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('shown');else{el.classList.add('pre');io.observe(el);}});}
 [['servicesH','ceremonies'],['langH','languages']].forEach(function(p){var el=document.querySelector('[data-i="'+p[0]+'"]');if(el&&!document.getElementById(p[1]))el.id=p[1];});
-var h=location.hash;if(h==='#zh-hant')set('hant');else if(h==='#zh-hans')set('hans');
+var h=location.hash;if(h==='#zh-hant')set('hant');else if(h==='#zh-hans')set('hans');else if(h==='#en')set('en');else if(DEF!=='en')set(DEF);
 })();
 </script>
 </body>
