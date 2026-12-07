@@ -582,8 +582,8 @@ const LOGOS = {
 const LOGO = (k, alt) => { const [src, w, h] = LOGOS[k]; return `<img class="lg-i lg-${k}" src="${src}" width="${Math.round(w * 32 / h)}" height="32" alt="${alt}" loading="lazy" decoding="async">`; };
 const sigBrand = () => `<a class="brand" href="#"><span class="sig" lang="en">Vannarady Ng</span><span class="bs" data-i="brandSub">${txt('brandSub')}</span></a>`;
 const head9 = () => `<header class="hd"><div class="hd-in">${sigBrand()}<nav class="nav-d" aria-label="Main">${navList('', [3])}</nav><div class="hd-r">${socials()}${langSwitch(false, 'hant')}${mobileNav([3])}</div></div></header>`;
-const cred9 = () => `<div class="cred rv"><span class="t-ic">${IC.check}</span>${T('h3', 'credH')}${T('p', 'cred', 'class="t-lede"')}<dl class="crow">${[['credRows.0', `<b class="reg-n" data-i="regNum">${txt('regNum')}</b>`], ['credRows.1', `<a class="tl lg" ${DIA}>${LOGO('dia', 'Te Tari Taiwhenua Internal Affairs')}<span>Celebrants Online</span>${IC.ext}</a>`], ['credRows.2', `<a class="tl lg" ${CANZ}>${LOGO('canz', 'Celebrants Aotearoa')}<span>Celebrants Aotearoa</span>${IC.ext}</a>`]].map(([k, v]) => `<div><dt data-i="${k}">${txt(k)}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="t-foot"><span data-i="credFootL">${txt('credFootL')}</span> <a class="tl" ${DIA}><span data-i="credFootR">${txt('credFootR')}</span></a></p></div>`;
-const travel9 = () => `<div class="travel rv" id="travel"><span class="t-ic">${IC.map}</span>${T('h3', 'travelH')}${T('p', 'travelLede', 'class="t-lede"')}<ul class="places">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<li>${pin}<span data-i="places.${i}">${txt(`places.${i}`)}</span></li>`).join('')}</ul><p class="t-foot"><span data-i="travelNote">${txt('travelNote')}</span> <a class="tl" href="#enquire"><span data-i="travelAsk">${txt('travelAsk')}</span></a></p></div>`;
+const cred9 = () => `<div class="cred rv"><div class="t-top"><span class="t-ic">${IC.check}</span><p class="reg-box"><span class="reg-l" data-i="credRows.0">${txt('credRows.0')}</span><b class="reg-n" data-i="regNum">${txt('regNum')}</b></p></div>${T('h3', 'credH')}${T('p', 'cred', 'class="t-lede"')}<ul class="pts">${[['credRows.1', DIA, 'dia', 'Te Tari Taiwhenua Internal Affairs', 'Celebrants Online'], ['credRows.2', CANZ, 'canz', 'Celebrants Aotearoa', 'Celebrants Aotearoa']].map(([k, href, lg, alt, name]) => `<li><a class="pt" ${href}><span class="pt-logo">${LOGO(lg, alt)}</span><span class="pt-t"><span class="pt-l" data-i="${k}">${txt(k)}</span><span class="pt-n">${name}${IC.ext}</span></span></a></li>`).join('')}</ul><p class="t-foot"><span data-i="credFootL">${txt('credFootL')}</span> <a class="tl" ${DIA}><span data-i="credFootR">${txt('credFootR')}</span></a></p></div>`;
+const travel9 = () => `<div class="travel rv" id="travel"><div class="t-top"><span class="t-ic">${IC.map}</span></div>${T('h3', 'travelH')}${T('p', 'travelLede', 'class="t-lede"')}<ul class="places">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<li${i === 0 ? ' class="home"' : ''}>${pin}<span data-i="places.${i}">${txt(`places.${i}`)}</span></li>`).join('')}</ul><p class="t-foot"><span data-i="travelNote">${txt('travelNote')}</span> <a class="tl" href="#enquire"><span data-i="travelAsk">${txt('travelAsk')}</span></a></p></div>`;
 const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => i === 3 ? '' : `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false, 'hant')}</div></div><div class="ft-base">${T('span', 'copyright')}<span class="ft-by"><span data-i="madeBy">${txt('madeBy')}</span> <a href="https://www.kouk.co.nz/" target="_blank" rel="noopener">Kouk Creatives</a></span></div></footer>`;
 // Signature options for Van to compare (all SIL OFL 1.1, Latin subset only). Review switch: ?sig=a|b|c|d
 // Hero photo: the brighter upscaled version Van supplied on 7 Dec (uploaded to photos/ via GitHub)
@@ -594,9 +594,9 @@ designs.push({
   fonts: { head: { pkg: 'literata', weight: 500, zhAdjust: 1.0 }, ...serifTC, zhHeadW: 500, zhBodyW: 400, extra: SIGS.map(([, , p]) => [p, 'latin-400.css']) },
   css: designs[3].css + `
 /* signature wordmark */
-:root{--sig:"Corinthia";--sig-s:1}
+:root{--sig:"Great Vibes";--sig-s:.7}
+:root[data-sig=a]{--sig:"Corinthia";--sig-s:1}
 :root[data-sig=b]{--sig:"Pinyon Script";--sig-s:.62}
-:root[data-sig=c]{--sig:"Great Vibes";--sig-s:.7}
 :root[data-sig=d]{--sig:"Allura";--sig-s:.74}
 .sig{font-family:var(--sig),"Literata",Georgia,serif;font-weight:400;font-style:normal;line-height:1;white-space:nowrap;letter-spacing:0}
 .hd .sig{font-size:calc(var(--sig-s)*2.85rem);margin:-.12em 0 -.02em}
@@ -907,6 +907,33 @@ main section{position:relative}
 .ft9 .ft-base{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
+/* trust cards, round 3: accent edge, soft icon discs, registration seal, partner logo tiles */
+.trust9 .cred,.trust9 .travel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(28px,3.2vw,44px)}
+.trust9 .cred::before,.trust9 .travel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#D9A5AF 55%,#F2D3D8)}
+.trust9 .t-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.trust9 .t-ic{margin:0!important;width:60px;height:60px;border:0;background:radial-gradient(circle at 30% 25%,#fff,#F6E4E7 70%);color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent),0 14px 28px -14px rgba(142,74,90,.55)}
+.reg-box{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.reg-l{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+:lang(zh) .reg-l{letter-spacing:.08em}
+.trust9 .reg-box .reg-n{font-family:var(--f-head);font-weight:500;font-size:calc(var(--hs)*clamp(1.5rem,1.2rem + .8vw,2rem));line-height:1;letter-spacing:.06em;padding:.4rem 1rem .45rem;border-radius:14px;background:linear-gradient(135deg,var(--acc),#A9606F);color:#fff;box-shadow:0 12px 24px -12px rgba(115,59,73,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.trust9 .t-lede{opacity:.85;margin-bottom:22px!important}
+.pts{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.pt{height:100%;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:18px;background:#fff;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:0 18px 36px -30px rgba(59,42,46,.6);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 24px 44px -28px rgba(59,42,46,.7)}
+.pt-logo{display:grid;place-items:center;height:76px;border-radius:12px;background:linear-gradient(180deg,#FFFDFC,#FBF5F4)}
+.pt-logo img{height:48px;width:auto;max-width:90%;object-fit:contain}
+.pt-t{display:flex;flex-direction:column;gap:2px}
+.pt-l{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+:lang(zh) .pt-l{letter-spacing:.08em}
+.pt-n{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--acc)}
+:lang(zh) .pt-n{font-weight:400}
+.pt-n .ext{transition:transform .2s ease}.pt:hover .pt-n .ext{transform:translate(2px,-2px)}
+.trust9 .travel::after{content:"";position:absolute;z-index:-1;right:-10px;top:18px;width:260px;height:200px;opacity:.45;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E%3Cpath d='M20 200 C 80 150, 90 90, 160 110 S 250 60, 280 30' fill='none' stroke='%23C98E9A' stroke-width='2' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='200' r='6' fill='%23C98E9A'/%3E%3Ccircle cx='160' cy='110' r='5' fill='none' stroke='%23C98E9A' stroke-width='2'/%3E%3Ccircle cx='280' cy='30' r='6' fill='none' stroke='%23C98E9A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right bottom/contain;pointer-events:none}
+.trust9 .places{gap:10px;margin:0 0 18px}
+.trust9 .places li.home{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 10px 20px -12px rgba(115,59,73,.8)}
+.trust9 .places li.home svg{color:#fff}
+.trust9 .t-foot{border-top-style:dashed}
+@media(max-width:899px){.trust9 .travel::after{display:none}.trust9 .t-top{justify-content:center;flex-direction:column}.reg-box{align-items:center;text-align:center}.pt{align-items:center;text-align:center}.pt-t{align-items:center}}
 /* same type sizes in every language (Chinese was scaled down to .72 for headings and 1rem body) */
 :lang(zh){--hs:1;--body:1.0625rem}
 @media(min-width:900px){:lang(zh){--body:1.125rem}}
@@ -935,7 +962,7 @@ ${socPops()}
 <section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
 <section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
 </main>${foot9()}
-<!-- signature styles: preview with ?sig=b|c|d (a = Corinthia, default) -->
+<!-- signature styles: preview with ?sig=a|b|d (c = Great Vibes, default — Van's chosen logo) -->
 <script>
 document.getElementById('go').addEventListener('click',function(){
   var names=[].map.call(document.querySelectorAll('#chooser input[name=lg]:checked'),function(i){return i.nextElementSibling.textContent;});
@@ -949,8 +976,8 @@ document.getElementById('go').addEventListener('click',function(){
 document.addEventListener('click',function(e){var c=e.target.closest('[data-copy]');if(!c)return;var t=c.textContent;
   (navigator.clipboard?navigator.clipboard.writeText(c.getAttribute('data-copy')):Promise.reject()).then(function(){var d=document.documentElement.lang.indexOf('zh')===0?(document.documentElement.lang==='zh-Hans'?'已复制':'已複製'):'Copied';c.textContent=d;setTimeout(function(){c.textContent=t;},1600);},function(){});});
 (function(){var r=document.documentElement,q=new URLSearchParams(location.search).get('sig');
-function s(k){if(!/^[abcd]$/.test(k))k='a';if(k==='a')r.removeAttribute('data-sig');else r.setAttribute('data-sig',k);document.querySelectorAll('.sigpick [data-sig]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sig')===k?'true':'false');});
-var u=new URL(location.href);if(k==='a')u.searchParams.delete('sig');else u.searchParams.set('sig',k);history.replaceState(null,'',u);}
+function s(k){if(!/^[abcd]$/.test(k))k='c';if(k==='c')r.removeAttribute('data-sig');else r.setAttribute('data-sig',k);document.querySelectorAll('.sigpick [data-sig]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sig')===k?'true':'false');});
+var u=new URL(location.href);if(k==='c')u.searchParams.delete('sig');else u.searchParams.set('sig',k);history.replaceState(null,'',u);}
 if(q)s(q);})();
 (function(){var c=document.getElementById('chooser');if(!c||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--chh',c.offsetHeight+'px');}).observe(c);})();
 (function(){var h=document.querySelector('.hero .hd');if(!h)return;function f(){h.classList.toggle('stuck',scrollY>60);}addEventListener('scroll',f,{passive:true});f();})();
