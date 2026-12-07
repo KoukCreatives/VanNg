@@ -908,6 +908,13 @@ main section{position:relative}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
 @media(min-width:900px){.ft9 .ft-in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.ft9 .ft-base{max-width:1560px;width:calc(100% - 24px);padding-left:0;padding-right:0}.ft9 .ft-in{grid-template-columns:2fr 1fr auto}.ft9 .ft-soc{margin-left:0}}
+/* enquiry form: native date picker for the preferred date */
+#enquire input[type=date]{color:var(--ink);accent-color:var(--acc);cursor:pointer;font:inherit}
+#enquire input[type=date]::-webkit-datetime-edit{padding:0}
+#enquire form input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;height:3.25rem}
+#enquire input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+#enquire input[type=date].empty{color:#8C7A7E}
+#enquire input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;filter:invert(32%) sepia(19%) saturate(1200%) hue-rotate(296deg)}
 /* trust cards, round 3: accent edge, soft icon discs, registration seal, partner logo tiles */
 .trust9 .cred,.trust9 .travel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(28px,3.2vw,44px)}
 .trust9 .cred::before,.trust9 .travel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#D9A5AF 55%,#F2D3D8)}
@@ -961,7 +968,7 @@ ${socPops()}
 <ul class="tq">${DICT_TESTI().map((_, i) => `<li class="rv"><blockquote><div class="stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div><p class="rate" data-i="testiRate">${txt('testiRate')}</p>${testiQ9(i)}<footer data-i="testiAttr">${txt('testiAttr')}</footer></blockquote></li>`).join('')}</ul></div></section>
 <section class="trust9"><div class="in two">${cred9()}${travel9()}</div></section>
 <section class="faq9"><div class="in"><div class="faqx" id="faq"><div class="faqx-l"><p class="sec-eb" data-i="secQuestions">${txt('secQuestions')}</p>${T('h2', 'faqH')}${T('p', 'faqIntro')}<div class="faq-cta"><p data-i="faqMore">${txt('faqMore')}</p><a class="btn" href="#enquire"><span data-i="faqCta">${txt('faqCta')}</span>${IC.arrow}</a></div></div><div class="faq">${[0, 1, 2, 3, 4, 5].map((i) => `<details${i === 0 ? ' open' : ''}><summary data-i="faq.${i}.0">${txt(`faq.${i}.0`)}</summary>${T('p', `faq.${i}.1`)}</details>`).join('')}</div></div></div></section>
-<section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
+<section class="band" id="enquire"><div class="in enq"><div>${B.enq()}</div><div>${form('d').replace(/<input id="d2" type="text"[^>]*>/, '<input id="d2" type="date" class="date">').replace('aria-describedby="d-priv">', `aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">${txt('formH')}</h3>${T('p', 'formP')}</div>`)}</div></div></section>
 </main>${foot9()}
 <!-- signature styles: preview with ?sig=a|b|d (c = Great Vibes, default — Van's chosen logo) -->
 <script>
@@ -980,6 +987,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-copy
 function s(k){if(!/^[abcd]$/.test(k))k='c';if(k==='c')r.removeAttribute('data-sig');else r.setAttribute('data-sig',k);document.querySelectorAll('.sigpick [data-sig]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sig')===k?'true':'false');});
 var u=new URL(location.href);if(k==='c')u.searchParams.delete('sig');else u.searchParams.set('sig',k);history.replaceState(null,'',u);}
 if(q)s(q);})();
+(function(){var d=document.getElementById('d2');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');d.addEventListener('click',function(){try{d.showPicker();}catch(e){}});function e(){d.classList.toggle('empty',!d.value);}d.addEventListener('input',e);d.addEventListener('change',e);e();})();
 (function(){var c=document.getElementById('chooser');if(!c||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--chh',c.offsetHeight+'px');}).observe(c);})();
 (function(){var h=document.querySelector('.hero .hd');if(!h)return;function f(){h.classList.toggle('stuck',scrollY>60);}addEventListener('scroll',f,{passive:true});f();})();
 (function(){var m=document.querySelector('.hd .nav-m');if(!m)return;var r=document.documentElement,s=m.querySelector('summary');
