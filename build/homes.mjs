@@ -571,13 +571,20 @@ const IC = {
   check: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   plus: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  ext: '<svg class="ext" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   minus: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
 };
+// Partner logos (DIA, Celebrants Aotearoa) supplied by Kouk on 7 Dec, uploaded to photos/ as-is
+const LOGOS = {
+  dia: ['photos/1796610440473_image.png', 1500, 550],
+  canz: ['photos/1796610435365_image.png', 1280, 338],
+};
+const LOGO = (k, alt) => { const [src, w, h] = LOGOS[k]; return `<img class="lg-i lg-${k}" src="${src}" width="${Math.round(w * 32 / h)}" height="32" alt="${alt}" loading="lazy" decoding="async">`; };
 const sigBrand = () => `<a class="brand" href="#"><span class="sig" lang="en">Vannarady Ng</span><span class="bs" data-i="brandSub">${txt('brandSub')}</span></a>`;
-const head9 = () => `<header class="hd"><div class="hd-in">${sigBrand()}<nav class="nav-d" aria-label="Main">${navList()}</nav><div class="hd-r">${socials()}${langSwitch(false)}${mobileNav()}</div></div></header>`;
-const cred9 = () => `<div class="cred rv"><span class="t-ic">${IC.check}</span>${T('h3', 'credH')}${T('p', 'cred', 'class="t-lede"')}<dl class="crow">${[['credRows.0', `<b class="reg-n" data-i="regNum">${txt('regNum')}</b>`], ['credRows.1', `<a class="tl" ${DIA}>Celebrants Online</a>`], ['credRows.2', `<a class="tl" ${CANZ}>Celebrants Aotearoa</a>`]].map(([k, v]) => `<div><dt data-i="${k}">${txt(k)}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="t-foot"><span data-i="credFootL">${txt('credFootL')}</span> <a class="tl" ${DIA}><span data-i="credFootR">${txt('credFootR')}</span></a></p></div>`;
+const head9 = () => `<header class="hd"><div class="hd-in">${sigBrand()}<nav class="nav-d" aria-label="Main">${navList('', [3])}</nav><div class="hd-r">${socials()}${langSwitch(false, 'hant')}${mobileNav([3])}</div></div></header>`;
+const cred9 = () => `<div class="cred rv"><span class="t-ic">${IC.check}</span>${T('h3', 'credH')}${T('p', 'cred', 'class="t-lede"')}<dl class="crow">${[['credRows.0', `<b class="reg-n" data-i="regNum">${txt('regNum')}</b>`], ['credRows.1', `<a class="tl lg" ${DIA}>${LOGO('dia', 'Te Tari Taiwhenua Internal Affairs')}<span>Celebrants Online</span>${IC.ext}</a>`], ['credRows.2', `<a class="tl lg" ${CANZ}>${LOGO('canz', 'Celebrants Aotearoa')}<span>Celebrants Aotearoa</span>${IC.ext}</a>`]].map(([k, v]) => `<div><dt data-i="${k}">${txt(k)}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="t-foot"><span data-i="credFootL">${txt('credFootL')}</span> <a class="tl" ${DIA}><span data-i="credFootR">${txt('credFootR')}</span></a></p></div>`;
 const travel9 = () => `<div class="travel rv" id="travel"><span class="t-ic">${IC.map}</span>${T('h3', 'travelH')}${T('p', 'travelLede', 'class="t-lede"')}<ul class="places">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<li>${pin}<span data-i="places.${i}">${txt(`places.${i}`)}</span></li>`).join('')}</ul><p class="t-foot"><span data-i="travelNote">${txt('travelNote')}</span> <a class="tl" href="#enquire"><span data-i="travelAsk">${txt('travelAsk')}</span></a></p></div>`;
-const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false)}</div></div><div class="ft-base">${T('span', 'copyright')}</div></footer>`;
+const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => i === 3 ? '' : `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false, 'hant')}</div></div><div class="ft-base">${T('span', 'copyright')}<span class="ft-by"><span data-i="madeBy">${txt('madeBy')}</span> <a href="https://www.kouk.co.nz/" target="_blank" rel="noopener">Kouk Creatives</a></span></div></footer>`;
 // Signature options for Van to compare (all SIL OFL 1.1, Latin subset only). Review switch: ?sig=a|b|c|d
 // Hero photo: the brighter upscaled version Van supplied on 7 Dec (uploaded to photos/ via GitHub)
 const HERO9 = 'photos/WhatsApp%20Image%202026-12-07%20at%207.06.54%20AM.jpeg';
@@ -888,8 +895,20 @@ main section{position:relative}
 @media(max-width:899px){.hero-c{padding-top:clamp(180px,32vh,280px)!important}}
 #chooser{position:relative;z-index:5;margin-bottom:calc(var(--chh,276px)/-2)}
 .offer9{padding-top:calc(var(--chh,276px)/2 + clamp(56px,6vw + 16px,112px))}
-/* trust + FAQ: same width as the menu bar */
-@media(min-width:900px){.trust9 .in,.faq9 .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+/* credential links: partner logo + name + external-link icon */
+.crow dd .tl.lg{gap:12px}
+.crow dd .tl.lg::after{content:none}
+.crow .lg-i{height:32px;width:auto;flex:none;background:#fff;border-radius:8px;padding:6px 8px;box-sizing:content-box;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 12%,transparent)}
+.crow .ext{flex:none;opacity:.75}
+.crow dd .tl.lg:hover .ext{opacity:1}
+@media(max-width:899px){.crow dd .tl.lg{flex-wrap:wrap;justify-content:center;row-gap:8px}}
+/* footer: socials spaced like the header; Kouk credit */
+.ft9 .ft-soc{gap:6px}
+.ft9 .ft-base{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:899px){.ft9 .ft-base{justify-content:center}}
+/* about + trust + FAQ + enquire: same width as the menu bar; About text runs to the bar's right edge */
+@media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-pic{margin-inline:0}.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 `,
   body: () => `<div class="hero">${ph('phCeremony', 'kb', 'sunbright', true).replace(/src="photos\/ceremony-sunlit-bright\.jpg" srcset="[^"]*"/, `src="${HERO9}"`)}${head9()}
 <div class="in hero-c"><div class="rise">${T('p', 'heroEyebrow', 'class="eb"')}<p class="hero-acc" aria-hidden="true"><span data-i="big1">${txt('big1')}</span> <span data-i="big2">${txt('big2')}</span></p>${T('h1', 'h1t')}${T('p', 'intro', 'class="lede"')}</div>
@@ -1033,7 +1052,7 @@ fs.writeFileSync(path.join(ROOT, 'privacy.html'), privacy);
 
 designs.forEach((d, i) => {
   const n = i + 1;
-  const html = page({ n, name: d.name, fonts: d.fonts, css: d.css + (EXTRA[d.name] || ''), body: d.body(), ...(n === 9 ? { title: 'docTitle', bare: true } : {}) });
+  const html = page({ n, name: d.name, fonts: d.fonts, css: d.css + (EXTRA[d.name] || ''), body: d.body(), ...(n === 9 ? { title: 'docTitle', bare: true, def: 'hant' } : {}) });
   fs.writeFileSync(path.join(ROOT, `Home-${String(n).padStart(2, '0')}.html`), html);
   if (n === 9) fs.writeFileSync(path.join(ROOT, 'index.html'), html); // site root = Van's chosen direction (Round 2)
 });
