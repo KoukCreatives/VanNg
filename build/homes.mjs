@@ -892,7 +892,7 @@ main section{position:relative}
 .hero>.ph::after{background:linear-gradient(180deg,rgba(46,22,30,.4) 0,rgba(46,22,30,.08) 20%,rgba(46,22,30,.1) 45%,rgba(46,22,30,.5) 100%),radial-gradient(ellipse 60% 40% at 50% 66%,rgba(46,22,30,.32),rgba(46,22,30,0) 72%)}
 .hero-c{justify-content:flex-end;padding-bottom:0!important}
 @media(min-width:900px){.hero-c{padding-top:clamp(240px,30vh,360px)!important}.hero h1{max-width:21em!important;font-size:calc(var(--hs)*clamp(1.75rem,1rem + 1.9vw,2.875rem))!important;text-wrap:balance}:lang(zh) .hero h1{max-width:none!important}}
-@media(max-width:899px){.hero-c{padding-top:clamp(180px,32vh,280px)!important}}
+@media(max-width:899px){.hero{min-height:0}.hero-c{justify-content:flex-start;padding-top:clamp(104px,15vh,150px)!important}}
 #chooser{position:relative;z-index:5;margin-bottom:calc(var(--chh,276px)/-2)}
 .offer9{padding-top:calc(var(--chh,276px)/2 + clamp(56px,6vw + 16px,112px))}
 /* credential links: partner logo + name + external-link icon */
@@ -1085,7 +1085,7 @@ EXTRA['Planner × Cinematic'] += `
 /* compact one-row header: brand + Menu; languages and socials move into the menu */
 .hero .hd{padding-top:10px}
 .hero .hd-in{flex-wrap:nowrap;border-radius:999px;padding:6px 6px 6px 20px;gap:10px}
-.hd .sig{font-size:calc(var(--sig-s)*2.05rem);margin:.06em 0 0!important;padding-top:0}
+.hd .sig{font-size:calc(var(--sig-s)*2.9rem);margin:.06em 0 0!important;padding-top:0}
 .hd .bs{display:none}
 .hd-r .ls,.hd-r .soc{display:none!important}
 .hd-r .nav-m{margin-left:auto}
