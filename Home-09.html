@@ -526,8 +526,16 @@ main section{position:relative}
 .ft9 .ft-base{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
+/* same type sizes in every language (Chinese was scaled down to .72 for headings and 1rem body) */
+:lang(zh){--hs:1;--body:1.0625rem}
+@media(min-width:900px){:lang(zh){--body:1.125rem}}
+html:lang(zh) .hero .eb{font-size:.8125rem}
+:lang(zh) .sec-eb,:lang(zh) .ft-h,:lang(zh) .testi9 .tq p.rate{font-size:.75rem}
+:lang(zh) .hd .bs{font-size:.6875rem}
+:lang(zh) .sec-l{font-size:1.125em}
+:lang(zh) .nav-m li a{font-size:clamp(1.75rem,1.4rem + 1.6vw,2.25rem)}
 /* about + trust + FAQ + enquire: same width as the menu bar; About text runs to the bar's right edge */
-@media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-pic{margin-inline:0}.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+@media(min-width:900px){.about9 .ab-t p{max-width:none}.about9 .ab-g{align-items:center}.about9 .ab-pic{margin-inline:14px 0;width:calc(100% - 14px);position:relative;top:auto;margin-bottom:24px}.offer9 .in,.about9 .in,.trust9 .in,.faq9 .in,#enquire .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 .hero .eb{font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;margin:0 0 16px;opacity:.95}:lang(zh) .hero .eb{letter-spacing:.1em;text-transform:none;font-weight:400;font-size:.9375rem}.hero-c{padding-block:72px 96px}.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.3)}
 /* mobile: compact header, full-screen menu, centred content */
 /* full-screen menu (every width that shows the Menu button) */
