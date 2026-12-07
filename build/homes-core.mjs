@@ -27,7 +27,7 @@ const extraEN = {
   quoteFlag: '', formFlag: '',
   services: [EN0.services[0], { h: 'Civil unions', p: 'Personalised civil union ceremonies, prepared with the same care for your story and your words.' }],
   privacy: 'Your details are only used to reply to your enquiry and prepare a quote.',
-  privacyLink: 'Privacy policy',
+  privacyLink: 'Privacy Policy',
   footContact: 'Auckland, New Zealand · Enquiries via the form',
   credLink: 'Find my listing on Celebrants Online',
   faqH: 'Questions Before Enquiring',
