@@ -579,6 +579,8 @@ const cred9 = () => `<div class="cred rv"><span class="t-ic">${IC.check}</span>$
 const travel9 = () => `<div class="travel rv" id="travel"><span class="t-ic">${IC.map}</span>${T('h3', 'travelH')}${T('p', 'travelLede', 'class="t-lede"')}<ul class="places">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<li>${pin}<span data-i="places.${i}">${txt(`places.${i}`)}</span></li>`).join('')}</ul><p class="t-foot"><span data-i="travelNote">${txt('travelNote')}</span> <a class="tl" href="#enquire"><span data-i="travelAsk">${txt('travelAsk')}</span></a></p></div>`;
 const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false)}</div></div><div class="ft-base">${T('span', 'copyright')}</div></footer>`;
 // Signature options for Van to compare (all SIL OFL 1.1, Latin subset only). Review switch: ?sig=a|b|c|d
+// Hero photo: the brighter upscaled version Van supplied on 7 Dec (uploaded to photos/ via GitHub)
+const HERO9 = 'photos/WhatsApp%20Image%202026-12-07%20at%207.06.54%20AM.jpeg';
 const SIGS = [['a', 'Corinthia', 'corinthia'], ['b', 'Pinyon Script', 'pinyon-script'], ['c', 'Great Vibes', 'great-vibes'], ['d', 'Allura', 'allura']];
 designs.push({
   name: 'Planner × Cinematic', ref: 3,
@@ -713,7 +715,7 @@ designs.push({
 .canz{margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.canz p{margin:6px 0 0;font-size:.9375rem}
 
 /* ───────── sections ───────── */
-:root{--plum:#3B2A2E;--plum-2:#4C3138;--blush:#F3DEDA;--cream:#FFFCFB}
+:root{--plum:#3B2A2E;--plum-2:#4C3138;--blush:#f3deda5e;--cream:#FFFCFB}
 main section{position:relative}
 @media(min-width:900px){[id]{scroll-margin-top:110px}}
 .sec-h{text-align:center;max-width:46rem;margin:0 auto clamp(36px,5vw,64px)}
@@ -739,7 +741,7 @@ main section{position:relative}
 :lang(zh) .c9-l{font-weight:400}
 .c9-l svg{transition:transform .2s ease}.c9-l:hover svg{transform:translateX(4px)}
 /* about */
-.about9{background:radial-gradient(ellipse 60% 70% at 15% 30%,#F7E5E2 0,rgba(247,229,226,0) 70%),var(--blush)}
+.about9{background:radial-gradient(ellipse 60% 70% at 15% 30%,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 70%),var(--blush)}
 .ab-g{display:grid;gap:clamp(40px,6vw,96px);align-items:start}@media(min-width:900px){.ab-g{grid-template-columns:5fr 7fr}.ab-pic{position:sticky;top:120px}}
 .ab-pic{position:relative;max-width:30rem;margin-inline:auto;width:100%}
 .ab-frame{position:relative}
@@ -822,7 +824,7 @@ main section{position:relative}
 .faq-cta .btn{border-radius:999px;gap:8px}
 
 /* enquire */
-#enquire.band{background:radial-gradient(ellipse 60% 70% at 85% 20%,#F7E5E2 0,rgba(247,229,226,0) 70%),var(--blush)}
+#enquire.band{background:radial-gradient(ellipse 60% 70% at 85% 20%,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 70%),var(--blush)}
 #enquire .enq-ph{border-radius:24px;aspect-ratio:4/3!important}
 #enquire .inc{list-style:none;padding:0}
 #enquire .inc li{position:relative;padding-left:34px;margin-bottom:12px}
@@ -878,8 +880,18 @@ main section{position:relative}
 .sigpick{position:fixed;z-index:30;right:12px;bottom:12px;display:flex;gap:4px;align-items:center;font:500 12px/1.2 "Source Sans 3",system-ui,sans-serif;background:#1d1b1c;color:#f4f1ee;padding:6px 8px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .sigpick button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:999px;padding:4px 9px;cursor:pointer}
 .sigpick button[aria-pressed=true]{border-color:#f4f1ee}
+/* 7 Dec feedback: lighter photo veil, text lower on the photo, two-line H1, Plan card straddles the hero edge */
+.hero>.ph img{filter:saturate(1.12) contrast(1.04)}
+.hero>.ph::after{background:linear-gradient(180deg,rgba(46,22,30,.4) 0,rgba(46,22,30,.08) 20%,rgba(46,22,30,.1) 45%,rgba(46,22,30,.5) 100%),radial-gradient(ellipse 60% 40% at 50% 66%,rgba(46,22,30,.32),rgba(46,22,30,0) 72%)}
+.hero-c{justify-content:flex-end;padding-bottom:0!important}
+@media(min-width:900px){.hero-c{padding-top:clamp(240px,30vh,360px)!important}.hero h1{max-width:21em!important;font-size:calc(var(--hs)*clamp(1.75rem,1rem + 1.9vw,2.875rem))!important;text-wrap:balance}:lang(zh) .hero h1{max-width:none!important}}
+@media(max-width:899px){.hero-c{padding-top:clamp(180px,32vh,280px)!important}}
+#chooser{position:relative;z-index:5;margin-bottom:calc(var(--chh,276px)/-2)}
+.offer9{padding-top:calc(var(--chh,276px)/2 + clamp(56px,6vw + 16px,112px))}
+/* trust + FAQ: same width as the menu bar */
+@media(min-width:900px){.trust9 .in,.faq9 .in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 `,
-  body: () => `<div class="hero">${ph('phCeremony', 'kb', 'sunbright', true)}${head9()}
+  body: () => `<div class="hero">${ph('phCeremony', 'kb', 'sunbright', true).replace(/src="photos\/ceremony-sunlit-bright\.jpg" srcset="[^"]*"/, `src="${HERO9}"`)}${head9()}
 <div class="in hero-c"><div class="rise">${T('p', 'heroEyebrow', 'class="eb"')}<p class="hero-acc" aria-hidden="true"><span data-i="big1">${txt('big1')}</span> <span data-i="big2">${txt('big2')}</span></p>${T('h1', 'h1t')}${T('p', 'intro', 'class="lede"')}</div>
 <form class="chooser ch9" id="chooser" onsubmit="return false" aria-labelledby="ch-h"><div class="ch-top"><p id="ch-h" class="ch-h" data-i="chooseH">${txt('chooseH')}</p><p class="cn" data-i="chooseNote">${txt('chooseNote')}</p></div><fieldset class="ch-f"><legend><span class="ch-n" aria-hidden="true">1</span><span data-i="chooseLang">${txt('chooseLang')}</span></legend><div class="pills">${[0, 1, 2].map((i) => `<label><input type="checkbox" name="lg" value="${i}"${i === 0 ? ' checked' : ''}><span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i="langChips.${i}">${txt(`langChips.${i}`)}</b></span></label>`).join('')}</div></fieldset><div class="ch-f"><label class="lb" for="area"><span class="ch-n" aria-hidden="true">2</span><span data-i="chooseArea">${txt('chooseArea')}</span></label><div class="sel">${pin}<select id="area">${[0, 1, 2, 3, 4, 5].map((i) => `<option value="${i}" data-i="areas.${i}">${txt(`areas.${i}`)}</option>`).join('')}</select></div></div><button class="btn ch-go" type="button" id="go"><span data-i="chGo">${txt('chGo')}</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></div></div>
 ${socPops()}
@@ -913,6 +925,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-copy
 function s(k){if(!/^[abcd]$/.test(k))k='a';if(k==='a')r.removeAttribute('data-sig');else r.setAttribute('data-sig',k);document.querySelectorAll('.sigpick [data-sig]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sig')===k?'true':'false');});
 var u=new URL(location.href);if(k==='a')u.searchParams.delete('sig');else u.searchParams.set('sig',k);history.replaceState(null,'',u);}
 if(q)s(q);})();
+(function(){var c=document.getElementById('chooser');if(!c||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--chh',c.offsetHeight+'px');}).observe(c);})();
 (function(){var h=document.querySelector('.hero .hd');if(!h)return;function f(){h.classList.toggle('stuck',scrollY>60);}addEventListener('scroll',f,{passive:true});f();})();
 (function(){var m=document.querySelector('.hd .nav-m');if(!m)return;var r=document.documentElement,s=m.querySelector('summary');
 function u(){r.classList.toggle('menu-open',m.open);s.setAttribute('aria-expanded',m.open?'true':'false');}
