@@ -512,6 +512,8 @@ main section{position:relative}
 .hero-c{justify-content:flex-end;padding-bottom:0!important}
 @media(min-width:900px){.hero-c{padding-top:clamp(240px,30vh,360px)!important}.hero h1{max-width:21em!important;font-size:calc(var(--hs)*clamp(1.75rem,1rem + 1.9vw,2.875rem))!important;text-wrap:balance}:lang(zh) .hero h1{max-width:none!important}}
 @media(max-width:899px){.hero>.ph::after{background:linear-gradient(180deg,rgba(46,22,30,.5) 0,rgba(46,22,30,.58) 22%,rgba(46,22,30,.62) 52%,rgba(46,22,30,.4) 75%,rgba(46,22,30,.25) 100%)}.hero .eb,.hero-acc,.hero h1,.hero .lede{text-shadow:0 1px 3px rgba(30,14,20,.75),0 2px 20px rgba(30,14,20,.6)!important}.hero .eb{font-weight:700;color:#FBE6E8}.hero .lede{opacity:1!important}.hero{min-height:0}.hero-c{justify-content:flex-start;padding-top:clamp(104px,15vh,150px)!important}}
+/* 7 Dec: banner photo shown as-is, no colour filter or tinted veil */
+.hero>.ph img{filter:none!important}.hero>.ph::after{content:none!important}
 #chooser{position:relative;z-index:5;margin-bottom:calc(var(--chh,276px)/-2)}
 .offer9{padding-top:calc(var(--chh,276px)/2 + clamp(56px,6vw + 16px,112px))}
 /* credential links: partner logo + name + external-link icon */
