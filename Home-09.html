@@ -526,6 +526,14 @@ main section{position:relative}
 .ft9 .ft-base{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 .ft9 .ft-by a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:899px){.ft9 .ft-base{justify-content:center}}
+@media(min-width:900px){.ft9 .ft-in{max-width:1584px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.ft9 .ft-base{max-width:1560px;width:calc(100% - 24px);padding-left:0;padding-right:0}.ft9 .ft-in{grid-template-columns:2fr 1fr auto}.ft9 .ft-soc{margin-left:0}}
+/* enquiry form: native date picker for the preferred date */
+#enquire input[type=date]{color:var(--ink);accent-color:var(--acc);cursor:pointer;font:inherit}
+#enquire input[type=date]::-webkit-datetime-edit{padding:0}
+#enquire form input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;height:3.25rem}
+#enquire input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+#enquire input[type=date].empty{color:#8C7A7E}
+#enquire input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;filter:invert(32%) sepia(19%) saturate(1200%) hue-rotate(296deg)}
 /* trust cards, round 3: accent edge, soft icon discs, registration seal, partner logo tiles */
 .trust9 .cred,.trust9 .travel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(28px,3.2vw,44px)}
 .trust9 .cred::before,.trust9 .travel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#D9A5AF 55%,#F2D3D8)}
@@ -641,7 +649,7 @@ main section,.ft-in,.ft-base{text-align:center}
 <form onsubmit="event.preventDefault()" aria-describedby="d-priv" aria-labelledby="fm-h"><div class="fm-h"><h3 id="fm-h" data-i="formH">Send an Enquiry</h3><p data-i="formP">Share a few details about your day and I’ll get back to you with a personalised quote.</p></div>
 <div class="field"><label for="d0" data-i="fields.0.0">Your name</label><input id="d0" type="text"></div>
 <div class="field"><label for="d1" data-i="fields.1.0">Your email</label><input id="d1" type="email"></div>
-<div class="field"><label for="d2" data-i="fields.2.0">Preferred ceremony date (if known)</label><input id="d2" type="text" placeholder="e.g. 20 March 2027" data-ip="fields.2.2"></div>
+<div class="field"><label for="d2" data-i="fields.2.0">Preferred ceremony date (if known)</label><input id="d2" type="date" class="date"></div>
 <div class="field"><label for="d3" data-i="fields.3.0">Venue or area (if known)</label><input id="d3" type="text"></div>
 <div class="field"><label for="d4" data-i="fields.4.0">Ceremony languages</label><input id="d4" type="text" placeholder="e.g. English and Cantonese" data-ip="fields.4.2"></div>
 <div class="field"><label for="dm" data-i="msg">Your message</label><textarea id="dm"></textarea></div>
@@ -666,6 +674,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-copy
 function s(k){if(!/^[abcd]$/.test(k))k='c';if(k==='c')r.removeAttribute('data-sig');else r.setAttribute('data-sig',k);document.querySelectorAll('.sigpick [data-sig]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sig')===k?'true':'false');});
 var u=new URL(location.href);if(k==='c')u.searchParams.delete('sig');else u.searchParams.set('sig',k);history.replaceState(null,'',u);}
 if(q)s(q);})();
+(function(){var d=document.getElementById('d2');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');d.addEventListener('click',function(){try{d.showPicker();}catch(e){}});function e(){d.classList.toggle('empty',!d.value);}d.addEventListener('input',e);d.addEventListener('change',e);e();})();
 (function(){var c=document.getElementById('chooser');if(!c||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--chh',c.offsetHeight+'px');}).observe(c);})();
 (function(){var h=document.querySelector('.hero .hd');if(!h)return;function f(){h.classList.toggle('stuck',scrollY>60);}addEventListener('scroll',f,{passive:true});f();})();
 (function(){var m=document.querySelector('.hd .nav-m');if(!m)return;var r=document.documentElement,s=m.querySelector('summary');
