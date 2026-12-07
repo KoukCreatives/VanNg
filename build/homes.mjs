@@ -587,7 +587,7 @@ const travel9 = () => `<div class="travel rv" id="travel"><div class="t-top"><sp
 const foot9 = () => `<footer class="ft ft9"><div class="ft-in"><div class="ft-a"><p class="sig ft-wm" lang="en">Vannarady Ng</p>${T('p', 'brandSub', 'class="ft-sub"')}${T('p', 'footNote', 'class="note"')}${socials('soc ft-soc')}<a class="btn ft-btn" href="#enquire" data-i="cta">${txt('cta')}</a></div><nav class="ft-col" aria-label="Footer">${T('p', 'ftExplore', 'class="ft-h"')}<ul>${['#main', '#approach', '#ceremonies', '#languages', '#faq', '#enquire'].map((h, i) => i === 3 ? '' : `<li><a href="${h}" data-i="nav.${i}">${txt(`nav.${i}`)}</a></li>`).join('')}</ul></nav><div class="ft-col">${T('p', 'ftContact', 'class="ft-h"')}${T('p', 'footContact')}<p><a ${DIA} data-i="ftDia">${txt('ftDia')}</a> · <span data-i="regNo">${txt('regNo')}</span></p><p><a ${CANZ} data-i="canz">${txt('canz')}</a></p><p><a href="privacy.html" data-i="privacyLink">${txt('privacyLink')}</a></p>${langSwitch(false, 'hant')}</div></div><div class="ft-base">${T('span', 'copyright')}<span class="ft-by"><span data-i="madeBy">${txt('madeBy')}</span> <a href="https://www.kouk.co.nz/" target="_blank" rel="noopener">Kouk Creatives</a></span></div></footer>`;
 // Signature options for Van to compare (all SIL OFL 1.1, Latin subset only). Review switch: ?sig=a|b|c|d
 // Hero photo: the brighter upscaled version Van supplied on 7 Dec (uploaded to photos/ via GitHub)
-const HERO9 = 'photos/1796616624625_image.png';
+const HERO9 = 'photos/WhatsApp%20Image%202026-12-07%20at%2012.22.41%20PM.jpeg';
 const SIGS = [['a', 'Corinthia', 'corinthia'], ['b', 'Pinyon Script', 'pinyon-script'], ['c', 'Great Vibes', 'great-vibes'], ['d', 'Allura', 'allura']];
 designs.push({
   name: 'Planner × Cinematic', ref: 3,
@@ -894,7 +894,14 @@ main section{position:relative}
 @media(min-width:900px){.hero-c{padding-top:clamp(240px,30vh,360px)!important}.hero h1{max-width:21em!important;font-size:calc(var(--hs)*clamp(1.75rem,1rem + 1.9vw,2.875rem))!important;text-wrap:balance}:lang(zh) .hero h1{max-width:none!important}}
 @media(max-width:899px){.hero>.ph::after{background:linear-gradient(180deg,rgba(46,22,30,.5) 0,rgba(46,22,30,.58) 22%,rgba(46,22,30,.62) 52%,rgba(46,22,30,.4) 75%,rgba(46,22,30,.25) 100%)}.hero .eb,.hero-acc,.hero h1,.hero .lede{text-shadow:0 1px 3px rgba(30,14,20,.75),0 2px 20px rgba(30,14,20,.6)!important}.hero .eb{font-weight:700;color:#FBE6E8}.hero .lede{opacity:1!important}.hero{min-height:0}.hero-c{justify-content:flex-start;padding-top:clamp(104px,15vh,150px)!important}}
 /* 7 Dec: banner photo shown as-is, no colour filter or tinted veil */
-.hero>.ph img{filter:none!important}.hero>.ph::after{content:none!important}.hero>.ph.kb img{animation:none!important;transform:none!important}
+.hero>.ph img{filter:none!important}.hero>.ph.kb img{animation:none!important;transform:none!important}
+/* 7 Dec: dark fade from the bottom of the banner so the hero text reads; photo itself untouched */
+.hero>.ph::after{content:""!important;background:linear-gradient(0deg,rgba(30,14,20,.78) 0,rgba(30,14,20,.6) 30%,rgba(30,14,20,.28) 52%,rgba(30,14,20,0) 70%)!important}
+@media(max-width:899px){.hero>.ph::after{background:linear-gradient(0deg,rgba(30,14,20,.8) 0,rgba(30,14,20,.62) 40%,rgba(30,14,20,.3) 66%,rgba(30,14,20,0) 86%)!important}}
+/* 7 Dec: partner logos bigger, on plain white tiles to match the logos' white backgrounds */
+.pt-logo{height:108px!important;background:#fff!important}.pt-logo img{height:76px!important;max-width:94%!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+/* 7 Dec: no 01/02/03 numbering on the service cards or the FAQ */
+.c9-n{display:none!important}.faq9 .faq summary::before{content:none!important}.faq9 .faq details p{padding-left:0!important}
 #chooser{position:relative;z-index:5;margin-bottom:calc(var(--chh,276px)/-2)}
 .offer9{padding-top:calc(var(--chh,276px)/2 + clamp(56px,6vw + 16px,112px))}
 /* credential links: partner logo + name + external-link icon */
