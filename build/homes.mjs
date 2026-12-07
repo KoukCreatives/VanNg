@@ -971,7 +971,7 @@ main section{position:relative}
 #enquire .inc li::before{top:calc(14px + .2em)}
 #enquire .enq-ph{border-radius:24px;box-shadow:0 30px 60px -40px rgba(59,42,46,.6)}
 #enquire .enq>div:first-child>.note{padding:14px 16px 14px 44px;border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E4A5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E") 14px 15px/18px no-repeat,rgba(255,255,255,.6);border:1px solid color-mix(in srgb,var(--acc) 14%,transparent)}
-@media(max-width:899px){#enquire .fm-h{padding-left:0;padding-top:62px}#enquire .fm-h::before{left:50%;transform:translateX(-50%)}#enquire .inc li{padding:44px 0 14px}#enquire .inc li::before{top:14px}#enquire .enq>div:first-child>.note{text-align:left}}
+@media(max-width:899px){#enquire .fm-h{padding-left:0;padding-top:62px}#enquire .fm-h::before{left:50%;transform:translateX(-50%)}#enquire ul.inc{text-align:left}#enquire ul.inc li{padding:14px 0 14px 36px}#enquire ul.inc li::before{left:0;top:calc(14px + .25em);transform:none}#enquire .enq>div:first-child>.note{text-align:left}}
 /* enquiry form: native date picker for the preferred date */
 #enquire input[type=date]{color:var(--ink);accent-color:var(--acc);cursor:pointer;font:inherit}
 #enquire input[type=date]::-webkit-datetime-edit{padding:0}
