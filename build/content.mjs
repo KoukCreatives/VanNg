@@ -58,7 +58,7 @@ export const en = {
   privacy: '[Privacy notice placeholder — approved collection notice required before any form goes live]',
   footContact: '[Approved contact channel — pending Van’s approval]',
   footNote: 'Celebrant services only. A ceremony booking does not include legal advice.',
-  copyright: '© Vannarady Ng',
+  copyright: '© 2026 Vannarady Ng',
 };
 
 export const zhHant = {
@@ -113,7 +113,7 @@ export const zhHant = {
   privacy: '［私隱聲明預留位置 · 表格啟用前須提供經批准的收集聲明］',
   footContact: '［經批准的聯絡方式 · 待 Van 確認］',
   footNote: '本網站只提供證婚服務。預約儀式並不包括法律意見。',
-  copyright: '© Vannarady Ng',
+  copyright: '© 2026 Vannarady Ng',
 };
 
 // Specimen strings for the type pages
